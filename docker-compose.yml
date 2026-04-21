@@ -1,0 +1,22 @@
+name: fintech-api
+
+services:
+
+  # ----------------------------------------------------------------
+  # FastAPI application
+  # ----------------------------------------------------------------
+  api:
+    build: .
+    image: fintech-api:latest
+    restart: unless-stopped
+    environment:
+      # Database settings
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}
+
+      # Uvicorn settings
+      UVICORN_HOST:    ${UVICORN_HOST:-0.0.0.0}
+      UVICORN_WORKERS: ${UVICORN_WORKERS:-1}
+      # Set UVICORN_RELOAD=true in .env for development auto-reload (do not use in production)
+      UVICORN_RELOAD:  ${UVICORN_RELOAD:-}
+    ports:
+      - "${API_PORT:-8000}:${UVICORN_PORT:-8000}"
